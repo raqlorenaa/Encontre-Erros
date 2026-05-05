@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Cadastro</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        form {
+            width: 300px;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Cadastro de Usuário</h2>
+
+    <form id="formCadastro">
+        <label>Nome:</label>
+        <input type="text" id="nome">
+
+        <label>Email:</label>
+        <input type="text" id="email">
+
+        <label>Senha:</label>
+        <input type="password" id="senha">
+
+        <label>Idade:</label>
+        <input type="number" id="idade">
+
+        <button type="button" onclick="cadastrar()">Cadastrar</button>
+        <button type="reset">Limpar</button>
+    </form>
+
+    <p id="mensagem"></p>
+
+    <script>
+        function cadastrar() {
+            let nome = document.getElementById("nome").value;
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+            let idade = document.getElementById("idade").value;
+
+            // BUG 1: permite cadastrar mesmo com nome vazio
+            // BUG 2: não valida email corretamente
+            // BUG 3: senha pode ter qualquer tamanho
+            // BUG 4: aceita idade negativa
+            // BUG 5: aceita idade acima de 120
+
+            if (email.includes("@")) {
+                document.getElementById("mensagem").innerHTML = "Cadastro realizado com sucesso!";
+            } else {
+                document.getElementById("mensagem").innerHTML = "Cadastro realizado com sucesso!";
+            }
+
+            // BUG 6: sempre mostra sucesso
+            // BUG 7: não limpa formulário após cadastro
+        }
+    </script>
+
+</body>
+</html>
